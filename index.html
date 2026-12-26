@@ -217,7 +217,7 @@ const GROUPS = [
 
 const UI = {
   title: { en: "Lumo (ldrc) chassis assembly", ru: "Сборка шасси Lumo (ldrc)" },
-  ver: { en: "Version 5 · 2026-12-27", ru: "Версия 5 · 2026-12-27" },
+  ver: { en: "Version 6 · 2026-12-27", ru: "Версия 6 · 2026-12-27" },
   keys: { en: "← → steps · Space play/pause", ru: "← → шаги · Пробел — пуск/пауза" },
   prev: { en: "← Back", ru: "← Назад" }, next: { en: "Next →", ru: "Далее →" },
   of: { en: "of", ru: "из" }, step: { en: "Step", ru: "Шаг" }, before: { en: "Before step", ru: "Перед шагом" },
@@ -547,6 +547,20 @@ const STEPS = [
         <tr><td>Винт M2 × 12, полная резьба</td><td>2</td></tr>
       </table>
       <div class="note">Винт — изнутри, головка на плоской площадке кулака. Это ось колеса.</div>` } },
+
+  { kind: "prep", before: 13, dir: "prep_chub", frames: 32, title: { en: "Drill the C-hubs", ru: "Рассверлить ц-хабы" }, html: {
+    en: `
+      <h3>Drill Ø 2.0, through</h3>
+      <table>
+        <tr><td>C-hub, both arm pivot holes</td><td>2 pcs</td></tr>
+      </table>
+      <div class="note drill-note">The C-hub pivots on the partial-thread M2 × 12 screws of the arms, so it must turn freely on them. Do not drill the Ø 1.2 kingpin holes: the M1.4 × 4 screws thread into them.</div>`,
+    ru: `
+      <h3>Сверло Ø 2.0, насквозь</h3>
+      <table>
+        <tr><td>Ц-хаб, оба отверстия под оси рычагов</td><td>2 шт</td></tr>
+      </table>
+      <div class="note drill-note">Ц-хаб качается на винтах рычагов M2 × 12 с частичной резьбой и должен свободно на них поворачиваться. Отверстия шкворней Ø 1.2 не сверлить — в них вкручиваются винты M1.4 × 4.</div>` } },
 
   { kind: "anim", dir: "step13", frames: 64, title: { en: "Knuckles into the C-hubs", ru: "Кулаки в ц-хабы" }, html: {
     en: `
