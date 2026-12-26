@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lumo (ldrc) — assembly instructions</title>
 <style>
   :root {
@@ -84,26 +84,78 @@
   .bar button:disabled { opacity: .35; cursor: default; }
   .bar .pos { color: var(--muted); font-size: 13px; }
 
-  @media (max-width: 900px) {
-    .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-    nav ol { display: flex; overflow-x: auto; }
-    nav li button { white-space: nowrap; }
-    nav header, nav footer { display: none; }
-    .grid { grid-template-columns: 1fr; }
-    .stage { padding: 18px; }
-    .bar { padding: 10px 18px 64px; }
-  }
   .bom .link { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--accent); }
   .bom .link.empty { color: var(--muted); }
   nav .lang { margin-top: 10px; display: flex; gap: 6px; }
   nav .lang button { all: unset; cursor: pointer; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #ececea; color: var(--muted); }
   nav .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .menu, .shade { display: none; }
+  button:focus-visible, .controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* телефоны и планшеты: шапка сверху, список шагов — выпадающее меню */
+  @media (max-width: 900px), (max-height: 500px) {
+    html { -webkit-text-size-adjust: 100%; }
+    button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100dvh; }
+    nav { position: relative; z-index: 10; border-right: 0; border-bottom: 1px solid var(--line); }
+    nav header { display: flex; align-items: center; gap: 8px; border-bottom: 0;
+      padding: calc(4px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 4px calc(6px + env(safe-area-inset-left)); }
+    nav h1 { flex: 1; min-width: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    nav .ver, nav footer { display: none; }
+    .menu { all: unset; box-sizing: border-box; flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 8px; font-size: 22px; line-height: 1; cursor: pointer; }
+    nav .lang { margin: 0; flex: none; gap: 4px; }
+    nav .lang button { box-sizing: border-box; min-width: 42px; height: 40px; padding: 0 8px; display: grid; place-items: center; font-size: 13px; }
+    nav ol { display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - 60px - env(safe-area-inset-top)); overscroll-behavior: contain;
+      background: var(--panel); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0, 0, 0, .15);
+      padding: 6px calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); }
+    nav li button { min-height: 46px; font-size: 16px; }
+    .menu-open nav ol { display: block; }
+    .menu-open .shade { display: block; position: fixed; inset: 0; z-index: 5; background: rgba(0, 0, 0, .35); }
+
+    .stage { overflow-x: hidden; overscroll-behavior: contain;
+      padding: 14px calc(14px + env(safe-area-inset-right)) 20px calc(14px + env(safe-area-inset-left)); }
+    h2 { font-size: 22px; line-height: 1.25; margin-bottom: 12px; overflow-wrap: anywhere; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .side { padding: 14px; font-size: 16px; }
+    .side table, .note { font-size: 15px; }
+    .side td { padding: 7px 0; overflow-wrap: anywhere; }
+    .side > :last-child { margin-bottom: 0; }
+
+    .controls { gap: 8px; padding: 8px; }
+    .controls button { flex: none; width: 44px; height: 44px; font-size: 18px; }
+    .controls input[type=range] { min-width: 0; height: 44px; margin: 0; }
+    .controls .lbl { width: 78px; }
+
+    .bar { gap: 10px; padding: 8px calc(14px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); }
+    .bar button { box-sizing: border-box; min-width: 112px; min-height: 46px; display: grid; place-items: center; font-size: 16px; }
+    .bar .pos { white-space: nowrap; }
+    .bom .link { font-size: 15px; padding: 10px 16px 10px 0; margin: 0; }
+  }
+  @media (max-width: 560px) {
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .viewer { margin: 0 -14px; border-radius: 0; border-left: 0; border-right: 0; }
+    .bom { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  }
+  /* телефон боком: картинка слева, текст справа */
+  @media (max-height: 500px) and (min-width: 561px) {
+    nav header { padding-top: env(safe-area-inset-top); padding-bottom: 0; }
+    .stage { padding-top: 8px; }
+    .step .kicker { display: none; }
+    h2 { font-size: 18px; margin: 0 0 8px; }
+    .grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+    .viewer img { max-height: calc(100dvh - 210px); }
+    .controls { padding: 4px 8px; }
+    .bar { padding-top: 4px; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
+    .bar button { min-height: 40px; }
+  }
 </style>
 </head>
 <body>
 <div class="app">
   <nav>
     <header>
+      <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">☰</button>
       <h1 id="title"></h1>
       <div class="ver" id="ver"></div>
       <div class="lang"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
@@ -111,6 +163,7 @@
     <ol id="nav"></ol>
     <footer id="keys"></footer>
   </nav>
+  <div class="shade" id="shade"></div>
   <main>
     <div class="stage" id="stage"></div>
     <div class="bar">
@@ -164,12 +217,13 @@ const GROUPS = [
 
 const UI = {
   title: { en: "Lumo (ldrc) chassis assembly", ru: "Сборка шасси Lumo (ldrc)" },
-  ver: { en: "Version 3 · 2026-12-25", ru: "Версия 3 · 2026-12-25" },
+  ver: { en: "Version 5 · 2026-12-27", ru: "Версия 5 · 2026-12-27" },
   keys: { en: "← → steps · Space play/pause", ru: "← → шаги · Пробел — пуск/пауза" },
   prev: { en: "← Back", ru: "← Назад" }, next: { en: "Next →", ru: "Далее →" },
   of: { en: "of", ru: "из" }, step: { en: "Step", ru: "Шаг" }, before: { en: "Before step", ru: "Перед шагом" },
   exploded: { en: "exploded", ru: "разнесено" }, assembled: { en: "assembled", ru: "собрано" },
   start: { en: "start", ru: "начало" }, done: { en: "done", ru: "готово" },
+  menu: { en: "List of steps", ru: "Список шагов" },
   other: { en: "Other", ru: "Прочее" },
   bomNote: { en: "Only parts that cannot be printed. Quantities are for the whole chassis.",
              ru: "Только детали, которые нельзя напечатать. Количество — на всё шасси." },
@@ -680,6 +734,7 @@ function build() {
   document.getElementById("keys").textContent = L(UI.keys);
   document.getElementById("prev").textContent = L(UI.prev);
   document.getElementById("next").textContent = L(UI.next);
+  document.getElementById("menu").setAttribute("aria-label", L(UI.menu));
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   let mainNo = 0;
   STEPS.forEach((s, i) => {
@@ -707,7 +762,7 @@ function build() {
     const li = document.createElement("li");
     if (s.kind === "prep") li.className = "prep";
     li.innerHTML = `<button><span class="num">${s.kind === "prep" ? "⌀" : s.no}</span><span>${esc(L(s.title))}</span></button>`;
-    li.firstChild.onclick = () => go(i);
+    li.firstChild.onclick = () => { setMenu(false); go(i); };
     nav.appendChild(li);
     s.navBtn = li.firstChild;
   });
@@ -742,7 +797,8 @@ function makePlayer(s) {
     let hold = 0;
     playBtn.textContent = "⏸";
     timer = setInterval(() => {
-      if (k < FRAMES - 1) show(k + 1);
+      // on a slow connection wait for the next frame instead of flashing an empty picture
+      if (k < FRAMES - 1) { if (cache[s.dir][k + 1].complete) show(k + 1); }
       else if (++hold > HOLD) stop();
     }, 1000 / FPS);
   };
@@ -784,7 +840,34 @@ document.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
   lang = b.dataset.lang; localStorage.setItem("lumo-ldrc-lang", lang);
   const i = cur; build(); cur = -1; go(i);
 });
+
+// ---------- phone: steps menu and swipes ----------
+const app = document.querySelector(".app"), menuBtn = document.getElementById("menu");
+function setMenu(open) {
+  app.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.textContent = open ? "✕" : "☰";
+  if (open && cur >= 0) STEPS[cur].navBtn.scrollIntoView({ block: "center" });
+}
+menuBtn.onclick = () => setMenu(!app.classList.contains("menu-open"));
+document.getElementById("shade").onclick = () => setMenu(false);
+let touch = null;
+stage.addEventListener("touchstart", e => {
+  const t = e.touches[0], zoomed = window.visualViewport && visualViewport.scale > 1.05;
+  // skip the slider, pinch zoom and the browser's own edge swipe
+  touch = e.touches.length > 1 || zoomed || e.target.tagName === "INPUT" || t.clientX < 24 || t.clientX > innerWidth - 24
+    ? null : { x: t.clientX, y: t.clientY, at: Date.now() };
+}, { passive: true });
+stage.addEventListener("touchend", e => {
+  if (!touch) return;
+  const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy) && Date.now() - touch.at < 700) go(cur + (dx < 0 ? 1 : -1));
+  touch = null;
+}, { passive: true });
+stage.addEventListener("touchcancel", () => { touch = null; }, { passive: true });
+
 document.addEventListener("keydown", e => {
+  if (e.key === "Escape") setMenu(false);
   if (e.target.tagName === "INPUT") return;
   if (e.key === "ArrowRight") go(cur + 1);
   else if (e.key === "ArrowLeft") go(cur - 1);
