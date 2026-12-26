@@ -142,7 +142,7 @@
 ]
 </script>
 <script>
-// Lumo (ldrc) assembly instructions. Images: img/, animation frames: img/<folder>/000.jpg…
+// Lumo (ldrc) assembly instructions. Images: img/, animation frames: img/<folder>/000.webp…
 // (scenes in Lumo/lumo(ldrc)/instruction/steps.scad). Texts are { en, ru }; the language is kept in localStorage.
 // The purchased-parts list comes from parts.json; the inline copy above is used when the page is opened as a local file.
 
@@ -179,8 +179,8 @@ const STEPS = [
   { kind: "overview", title: { en: "Complete chassis", ru: "Шасси в сборе" }, html: {
     en: `
       <div class="two">
-        <img src="img/overview_1.jpg" alt="Lumo (ldrc) chassis, front left view">
-        <img src="img/overview_2.jpg" alt="Lumo (ldrc) chassis, rear right view">
+        <img src="img/overview_1.webp" alt="Lumo (ldrc) chassis, front left view">
+        <img src="img/overview_2.webp" alt="Lumo (ldrc) chassis, rear right view">
       </div>
       <div class="card side" style="margin-top:18px">
         <h3>What you are building</h3>
@@ -194,8 +194,8 @@ const STEPS = [
       </div>`,
     ru: `
       <div class="two">
-        <img src="img/overview_1.jpg" alt="Шасси Lumo (ldrc), вид спереди слева">
-        <img src="img/overview_2.jpg" alt="Шасси Lumo (ldrc), вид сзади справа">
+        <img src="img/overview_1.webp" alt="Шасси Lumo (ldrc), вид спереди слева">
+        <img src="img/overview_2.webp" alt="Шасси Lumo (ldrc), вид сзади справа">
       </div>
       <div class="card side" style="margin-top:18px">
         <h3>Что собираем</h3>
@@ -662,7 +662,7 @@ function bomHtml() {
       // name — optional override of the displayed name; the link is shown only when it is set.
       const title = p.name || (lang === "ru" && p.label_ru) || p.label;
       const link = p.link ? `<a class="link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link_text || "link")}</a>` : "";
-      return `<div class="card item"><img src="img/bom/${esc(p.id)}.jpg" alt="${esc(title)}" loading="lazy">
+      return `<div class="card item"><img src="img/bom/${esc(p.id)}.webp" alt="${esc(title)}" loading="lazy">
         <div class="name">${esc(title)}<span class="qty">× ${QTY[p.id] ?? "?"}</span></div>${link}</div>`;
     }).join("") + `</div>`;
   }).join("") + `<div class="note" style="margin-top:18px">${esc(L(UI.bomNote))}</div>`;
@@ -714,7 +714,7 @@ function build() {
 }
 
 // ---------- player ----------
-const frameSrc = (s, k) => `img/${s.dir}/${String(k).padStart(3, "0")}.jpg`;
+const frameSrc = (s, k) => `img/${s.dir}/${String(k).padStart(3, "0")}.webp`;
 const cache = {};
 function preload(s) {
   if (cache[s.dir]) return;
