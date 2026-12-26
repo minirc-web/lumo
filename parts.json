@@ -1,0 +1,19 @@
+[
+  { "id": "servo",         "label": "Servo 3.7 g (with horn screw)",                          "label_ru": "Серва 3.7 г (с винтом качалки)",                        "show": true, "link_text": "link", "link": "" },
+  { "id": "motor",         "label": "Motor 130",                                              "label_ru": "Мотор 130",                                             "show": true, "link_text": "link", "link": "" },
+  { "id": "mf117",         "label": "Bearing MF117 7×11×3, flanged",                          "label_ru": "Подшипник MF117 7×11×3, с фланцем",                     "show": true, "link_text": "link", "link": "" },
+  { "id": "mf63",          "label": "Bearing MF63 3×6×2.5, flanged",                          "label_ru": "Подшипник MF63 3×6×2.5, с фланцем",                     "show": true, "link_text": "link", "link": "" },
+  { "id": "mf62",          "label": "Bearing MF62 2×6×2.5, flanged",                          "label_ru": "Подшипник MF62 2×6×2.5, с фланцем",                     "show": true, "link_text": "link", "link": "" },
+  { "id": "m2x4",          "label": "Screw M2×4, full thread",                                "label_ru": "Винт M2×4, полная резьба",                              "show": true, "link_text": "link", "link": "" },
+  { "id": "m2x6",          "label": "Screw M2×6, full thread",                                "label_ru": "Винт M2×6, полная резьба",                              "show": true, "link_text": "link", "link": "" },
+  { "id": "m2x12",         "label": "Screw M2×12, full thread",                               "label_ru": "Винт M2×12, полная резьба",                             "show": true, "link_text": "link", "link": "" },
+  { "id": "m2x10_partial", "label": "Screw M2×10, partial thread",                            "label_ru": "Винт M2×10, частичная резьба",                          "show": true, "link_text": "link", "link": "" },
+  { "id": "m2x12_partial", "label": "Screw M2×12, partial thread",                            "label_ru": "Винт M2×12, частичная резьба",                          "show": true, "link_text": "link", "link": "" },
+  { "id": "m1.4x2",        "label": "Set screw M1.4×2",                                       "label_ru": "Стопорный винт M1.4×2",                                 "show": true, "link_text": "link", "link": "" },
+  { "id": "m1.4x4",        "label": "Screw M1.4×4",                                           "label_ru": "Винт M1.4×4",                                           "show": true, "link_text": "link", "link": "" },
+  { "id": "m2_flange_nut", "label": "Nut M2, flanged",                                        "label_ru": "Гайка M2 с фланцем",                                    "show": true, "link_text": "link", "link": "" },
+  { "id": "shaft_3x34",    "label": "Shaft 3×34",                                             "label_ru": "Вал 3×34",                                              "show": true, "link_text": "link", "link": "" },
+  { "id": "drive_shaft",   "label": "Drive shaft: dogbone with wheel axle (WLtoys K969 / Mini-Z AWD)", "label_ru": "Привод: кость с валом колеса (WLtoys K969 / Mini-Z AWD)", "show": true, "link_text": "link", "link": "" },
+  { "id": "spring",        "label": "Spring 5×5, 0.5 mm wire",                                "label_ru": "Пружина 5×5, проволока 0.5",                            "show": true, "link_text": "link", "link": "" },
+  { "id": "tire",          "label": "Tire Ø26 × 7.4",                                         "label_ru": "Шина Ø26 × 7.4",                                        "show": true, "link_text": "link", "link": "" }
+]
